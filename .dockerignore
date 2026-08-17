@@ -1,0 +1,11 @@
+.git
+.github
+.env*
+node_modules
+dist
+coverage
+reports
+*.log
+Dockerfile*
+README.md
+AGENTS.md
