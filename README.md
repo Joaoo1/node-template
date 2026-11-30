@@ -64,13 +64,13 @@ npm run build
 docker build --target production -t node-api-template:local .
 ```
 
-A cobertura mínima é 100% para statements, branches, functions e lines. O mutation score mínimo é 90%.
+O `typecheck` confere o código de produção (`tsconfig.json`, usado no build) e também os testes (`tsconfig.test.json`), já que o Vitest não verifica tipos. A cobertura mínima é 100% para statements, branches, functions e lines. O mutation score mínimo é 90%.
 
 ## CI e CD
 
 Pull requests para `main` e `develop` executam tipos, Biome, regras de arquitetura, cobertura, auditoria de dependências de produção, migration e rollback em PostgreSQL, testes de mutação e build da imagem. Um push nessas branches publica imagens com tags de branch e SHA no GitHub Container Registry (GHCR), com SBOM e proveniência.
 
-O workflow de publicação usa apenas `GITHUB_TOKEN`. Nas configurações do repositório, mantenha a permissão de packages habilitada e proteja `main` e `develop` exigindo todos os jobs da CI antes do merge.
+O workflow de publicação usa apenas `GITHUB_TOKEN`. Nas configurações do repositório, mantenha a permissão de packages habilitada e proteja `main` e `develop` exigindo todos os jobs da CI antes do merge. O Dependabot (`.github/dependabot.yml`) abre PRs semanais para dependências npm, GitHub Actions e a imagem base do Docker.
 
 ## Variáveis de ambiente
 
@@ -91,3 +91,5 @@ O Git ignora deliberadamente qualquer arquivo `.env*`. O arquivo versionado `env
 | `DB_PASSWORD` | obrigatório | Senha do banco; nunca versionar |
 | `DB_SSL` | `false` | Habilita TLS com validação do certificado |
 | `DB_POOL_MAX` | `10` | Máximo de conexões no pool |
+
+As migrations (`db:migrate`, `db:rollback`) leem apenas as variáveis `DB_*`, por meio de `loadDatabaseConfig`. Variáveis novas da aplicação não afetam o container nem o job de migration.

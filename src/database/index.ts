@@ -1,9 +1,9 @@
 import { Kysely, PostgresDialect } from 'kysely';
 import { Pool, type PoolConfig } from 'pg';
-import type { AppConfig } from '../config/env.js';
+import type { DatabaseConfig } from '../config/env.js';
 import type { Database } from './types.js';
 
-export type DatabaseConfig = AppConfig['database'];
+export type { DatabaseConfig };
 
 export function createDatabase(config: DatabaseConfig): Kysely<Database> {
   const poolConfig: PoolConfig = {

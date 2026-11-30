@@ -9,7 +9,8 @@
     "node": ">=24.0.0"
   },
   "overrides": {
-    "typed-rest-client": "3.1.0"
+    "typed-rest-client": "3.1.0",
+    "qs": "^6.17.1"
   },
   "scripts": {
     "dev": "tsx watch --env-file=.env src/server.ts",
@@ -19,7 +20,7 @@
     "db:migrate:dev": "tsx --env-file=.env src/database/migrator.ts",
     "db:rollback": "tsx src/database/downMigrator.ts",
     "db:rollback:dev": "tsx --env-file=.env src/database/downMigrator.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "dependencies:check": "depcruise --config .dependency-cruiser.cjs src",
@@ -36,7 +37,7 @@
     "helmet": "^8.1.0",
     "kysely": "^0.28.8",
     "pg": "^8.16.3",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.4",

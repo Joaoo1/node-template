@@ -1,4 +1,5 @@
 import type { RequestHandler } from 'express';
+import { z } from 'zod';
 import type { CreateUserUseCase } from './CreateUserUseCase.js';
 import { CreateUserValidator } from './CreateUserValidator.js';
 
@@ -13,7 +14,7 @@ export class CreateUserController {
         error: {
           code: 'VALIDATION_ERROR',
           message: 'Request body is invalid',
-          fields: parsedBody.error.flatten().fieldErrors,
+          fields: z.flattenError(parsedBody.error).fieldErrors,
         },
       });
       return;

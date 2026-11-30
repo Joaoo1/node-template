@@ -1,9 +1,8 @@
-import { loadEnvironment } from '../config/env.js';
+import { loadDatabaseConfig } from '../config/env.js';
 import { createDatabase } from './index.js';
 import { migrateToLatest } from './migrationRunner.js';
 
-const environment = loadEnvironment(process.env);
-const database = createDatabase(environment.database);
+const database = createDatabase(loadDatabaseConfig(process.env));
 
 try {
   await migrateToLatest(database);

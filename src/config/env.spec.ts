@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadEnvironment } from './env.js';
+import { loadDatabaseConfig, loadEnvironment } from './env.js';
 
 describe('loadEnvironment', () => {
   it('uses safe defaults', () => {
@@ -60,5 +60,24 @@ describe('loadEnvironment', () => {
 
   it('rejects invalid values before startup', () => {
     expect(() => loadEnvironment({ DB_PASSWORD: 'test-password', PORT: '0' })).toThrow();
+  });
+});
+
+describe('loadDatabaseConfig', () => {
+  it('reads only the database variables', () => {
+    expect(loadDatabaseConfig({ DB_PASSWORD: 'test-password', DB_SSL: 'true', PORT: 'not-a-port' })).toEqual({
+      host: 'localhost',
+      port: 5432,
+      name: 'node_template',
+      user: 'postgres',
+      password: 'test-password',
+      ssl: true,
+      poolMax: 10,
+    });
+  });
+
+  it('rejects an invalid database configuration', () => {
+    expect(() => loadDatabaseConfig({})).toThrow();
+    expect(() => loadDatabaseConfig({ DB_PASSWORD: 'test-password', DB_PORT: '70000' })).toThrow();
   });
 });
